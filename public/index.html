@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiverso</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="login" class="oculto">
+    <div class="big">🌌</div>
+    <h1>API del <span>Multiverso</span></h1>
+    <p style="color:var(--mut)">Debes iniciar sesión para operar.</p>
+    <a href="/auth/github"><button>Iniciar sesión con GitHub</button></a>
+  </div>
+
+  <div id="app" class="oculto">
+    <header>
+      <h1>🌌 Multi<span>verso</span></h1>
+      <div class="user">
+        <span data-ico="usuario"></span>
+        <span id="usuario"></span>
+        <span id="rol" class="badge"></span>
+        <button class="sec" onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab activa" data-tab="heroes"><span data-ico="usuario"></span> Héroes</button>
+        <button class="tab" data-tab="misiones"><span data-ico="diana"></span> Misiones</button>
+        <button class="tab" data-tab="artefactos"><span data-ico="gema"></span> Artefactos</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <details>
+        <summary><span data-ico="llave"></span> Modo diagnóstico (token JWT)</summary>
+        <textarea id="tokenBox" readonly></textarea>
+        <button class="sec" onclick="alterarToken()">Alterar token</button>
+        <button class="sec" onclick="restaurarToken()">Restaurar token</button>
+        <button class="sec" onclick="probarToken()">Probar /api/me</button>
+      </details>
+    </main>
+
+    <div id="panel">
+      <div class="panel-in">
+        <div class="panel-top">
+          <div class="counts">
+            <span>Seleccionados: <b id="contador">0</b></span>
+            <span>Poder acumulado: <b id="acumulado">0</b></span>
+          </div>
+          <div>
+            <select id="mision"></select>
+            <button onclick="confirmar()"><span data-ico="cohete"></span> Confirmar despliegue</button>
+          </div>
+        </div>
+        <div id="chips"></div>
+        <div id="msg"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
