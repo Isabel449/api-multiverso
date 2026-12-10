@@ -225,4 +225,9 @@ app.post('/api/artefactos', verificarToken, requerirRol('comandante', 'director'
   res.status(201).json(nuevo);
 });
 
+// =====================================================
+//  HEALTH CHECK (v1.1) <-- LÍNEA NUEVA
+// =====================================================
+app.get('/health', (req, res) => res.json({ status: 'ok', version: '1.1' }));
+
 app.listen(PORT, () => console.log(`Servidor en http://localhost:${PORT}`));
