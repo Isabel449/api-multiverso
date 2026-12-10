@@ -31,7 +31,7 @@ La aplicación queda disponible en `http://localhost:3000`.
 
 ## Pruebas
 
-Las pruebas se ejecutan contra el contenedor en ejecución usando una colección de Postman con Newman:
+Las pruebas se ejecutan contra el contenedor en ejecución usando una colección en formato Postman ejecutada con Newman:
 
     newman run tests/multiverso.postman_collection.json --env-var "baseUrl=http://localhost:3000" --env-var "tokenDirector=<token>" --env-var "tokenComandante=<token>" --env-var "tokenRecluta=<token>"
 
@@ -55,7 +55,7 @@ Los tokens JWT de prueba se generan dentro del contenedor con `generar-tokens.js
 - Configuración separada por entorno: cada entorno usa su propio `.env` y sus propias credenciales de GitHub OAuth y `SECRET_KEY`.
 - Archivos de prueba (`tests`, `generar-tokens.js`) excluidos de la imagen.
 
-**Herramientas:** Docker y Docker Desktop (contenerización), Postman y Newman (pruebas y automatización), curl (pruebas manuales y carga básica), PowerShell (scripts), `docker logs` y `docker stats` (monitoreo), Git y GitHub (control de versiones).
+**Herramientas:** Docker y Docker Desktop (contenerización), Newman con una colección en formato Postman (pruebas y automatización), curl (pruebas manuales y carga básica), PowerShell (scripts), `docker logs` y `docker stats` (monitoreo), Git y GitHub (control de versiones).
 
 **Publicación:** la aplicación se levanta con `docker run` en el puerto 3000 usando `--env-file`. La imagen puede publicarse en Docker Hub con `docker tag` y `docker push`.
 
@@ -66,3 +66,5 @@ Con el contenedor corriendo, en PowerShell:
     $t = Get-Content generar-tokens.js | docker exec -i api-multiverso node - | ConvertFrom-Json
 
 Los tokens quedan en `$t.director`, `$t.comandante` y `$t.recluta` (duran 2 horas).
+
+
